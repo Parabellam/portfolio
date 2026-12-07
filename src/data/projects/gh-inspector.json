@@ -15,12 +15,12 @@
     "tecnica": "Auditar una docena de repos, privados y públicos, cada semana con un agente de IA implica riesgos: que toque credenciales o infraestructura, que agote la cuota de la suscripción, que proponga cambios que rompen el build o que publique una vulnerabilidad en un repo abierto. `claude -p` no expone el uso del plan, y las horas programadas de GitHub se saltan a menudo."
   },
   "solution": {
-    "general": "El bot trabaja de madrugada y en orden fijo: ideas, mejoras comprobadas y auditoría de seguridad. Nunca aplica nada por su cuenta: abre propuestas que el dueño acepta o rechaza, y recuerda esas decisiones. La auditoría usa guías de expertos y escáneres automáticos antes de que la IA opine. En proyectos públicos reporta en privado para no exponer fallos.",
-    "tecnica": "Un orquestador con tres tareas, ventanas horarias, topes de uso acumulado (60/70/80 % semanal y 80 % de la sesión de 5 h) y colas semanales persistidas. El uso se lee de la statusline de Claude Code en un pseudo-terminal, con fail-closed. En seguridad, el agente carga skills de ciberseguridad vendorizadas y recibe pistas de Semgrep, gitleaks y OSV-Scanner ejecutados en Docker sin secretos. En repos públicos crea avisos de seguridad en borrador en lugar de PRs. Autentica con una GitHub App de tokens de 1 hora."
+    "general": "El bot trabaja de madrugada y en orden fijo: ideas, mejoras comprobadas y auditoría de seguridad. Nunca aplica nada por su cuenta: abre propuestas que el dueño acepta o rechaza, y recuerda esas decisiones. La auditoría usa guías de expertos y escáneres automáticos antes de que la IA opine. En proyectos públicos reporta en privado para no exponer fallos. Si el límite de consumo frena una tarea, el dueño puede decidir lanzarla igualmente con un botón.",
+    "tecnica": "Un orquestador con tres tareas, ventanas horarias, topes de uso acumulado (60/70/80 % semanal y 80 % de la sesión de 5 h) y colas semanales persistidas. El uso se lee de la statusline de Claude Code en un pseudo-terminal, con fail-closed. En seguridad, el agente carga skills de ciberseguridad vendorizadas y recibe pistas de Semgrep, gitleaks y OSV-Scanner ejecutados en Docker sin secretos. En repos públicos crea avisos de seguridad en borrador en lugar de PRs. Autentica con una GitHub App de tokens de 1 hora. Las tareas frenadas por el tope semanal quedan registradas en el estado para que un bot de operaciones ofrezca «Ejecutar de todas formas», una corrida manual sin topes."
   },
   "result": {
-    "general": "En su primera ejecución real revisó 12 proyectos y abrió 11 propuestas de corrección de seguridad, de las cuales el dueño aceptó 5. Hoy la revisión semanal ocurre sola, sin gastar créditos de API y sin quitarle al dueño la cuota que necesita para su trabajo. Desde entonces se añadieron escáneres, avisos privados y mejor puntualidad.",
-    "tecnica": "Más de 450 casos de prueba Vitest en 33 archivos, con CI en cada push y PR. Corrida del 26-09-2026: 12 repos auditados y 11 PRs en borrador con la etiqueta de seguridad (5 fusionados, 1 abierto, el resto cerrados tras revisión). Ideas y mejoras están integradas y probadas en corridas manuales, pero aún no han producido issues ni PRs. Los escáneres, los avisos privados y la pausa son posteriores a esa corrida."
+    "general": "En su primera ejecución real revisó 12 proyectos y abrió 11 propuestas de corrección de seguridad, de las cuales el dueño aceptó 5. Hoy la revisión semanal ocurre sola, sin gastar créditos de API y sin quitarle al dueño la cuota que necesita para su trabajo. Desde entonces se añadieron escáneres, avisos privados, mejor puntualidad y un botón para forzar una revisión frenada por el límite.",
+    "tecnica": "Más de 450 casos de prueba Vitest en 33 archivos, con CI en cada push y PR. Corrida del 26-09-2026: 12 repos auditados y 11 PRs en borrador con la etiqueta de seguridad (5 fusionados, 1 abierto, el resto cerrados tras revisión). Ideas y mejoras están integradas y probadas en corridas manuales, pero aún no han producido issues ni PRs. Los escáneres, los avisos privados, la pausa y la ejecución forzada son posteriores a esa corrida."
   },
   "role": "Diseño, especificación y desarrollo end-to-end (arquitectura, modelo de seguridad del agente, CI/CD y operación). El desarrollo se hizo con un flujo asistido por IA guiado por especificaciones y planes de implementación escritos que están versionados en el repo.",
   "highlights": [
@@ -37,8 +37,8 @@
       "tecnica": "Si el repo es público, seguridad no sube ramas ni abre issues o PRs: crea avisos de seguridad en borrador y publica el informe completo en Discord. Si no puede determinar la visibilidad del repo, falla en lugar de arriesgarse. Omite los repos archivados."
     },
     {
-      "general": "Administra solo el consumo de la suscripción de IA y no se salta horas ni gasta tiempo de más.",
-      "tecnica": "Mide el uso con un diagnóstico propio, aplica topes acumulados por tarea y vuelve a medir mientras el agente trabaja. Las horas programadas se disparan dos veces por hora en minutos de poco tráfico y un supervisor externo cubre las que GitHub omite. El sistema escribe una pausa persistida cuando ninguna hora haría trabajo útil. Elige entre un runner propio y uno de GitHub según un latido."
+      "general": "Administra solo el consumo de la suscripción de IA y no se salta horas ni gasta tiempo de más. Si el límite frena una tarea, el dueño puede saltárselo con un botón.",
+      "tecnica": "Mide el uso con un diagnóstico propio, aplica topes acumulados por tarea y vuelve a medir mientras el agente trabaja. Las horas programadas se disparan dos veces por hora en minutos de poco tráfico y un supervisor externo cubre las que GitHub omite. Escribe una pausa persistida cuando ninguna hora haría trabajo útil. Elige entre un runner propio y uno de GitHub según un latido. «Ejecutar de todas formas» solo vale en corridas manuales y no altera los topes guardados."
     },
     {
       "general": "Las mejoras de código solo se proponen si se demuestra que no rompen nada, y toda decisión final la toma una persona.",
@@ -107,6 +107,10 @@
     {
       "week": "2026-11-16",
       "text": "La auditoría de seguridad aprendió a buscar los tipos de fallo que el analizador de código de GitHub detectó en los proyectos y que el bot había pasado por alto. También se corrigieron esas alertas en el propio bot y se mejoró la comprobación de proyectos que usan otros gestores de paquetes."
+    },
+    {
+      "week": "2026-11-30",
+      "text": "Cuando el límite semanal de consumo frena una revisión, el dueño puede ahora lanzarla igualmente con un botón «Ejecutar de todas formas», sin alterar los límites habituales. También se ajustó el orden de las comprobaciones automáticas para que se lancen tras la revisión."
     }
   ]
 }

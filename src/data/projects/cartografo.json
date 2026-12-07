@@ -15,11 +15,11 @@
     "tecnica": "El conocimiento de producto vive en cientos de mensajes no estructurados en hilos auto-archivados, y a menudo contradice lo ya decidido en el repositorio. Las herramientas de SDD asumen que un humano escribe la spec antes de programar. Reconstruirla desde conversación de forma trazable, incremental, sin requisitos inventados y con una fuente de verdad clara no tiene solución estándar."
   },
   "solution": {
-    "general": "El bot revisa los foros de cada producto y lee los documentos de especificación de su repositorio. Redacta un documento vivo con historias de usuario, requisitos, decisiones, riesgos y preguntas abiertas, y lo guarda en GitHub. Lo decidido en el repositorio manda. Lo nuevo que sale de Discord entra como propuesta y el responsable lo activa o descarta con un botón. Cada punto enlaza a su origen y las contradicciones se señalan sin decidir.",
-    "tecnica": "Un gateway siempre conectado (comandos, botones, disparo por actividad) y un worker como proceso hijo. Pipeline: descubrimiento, ingesta con cursores, prefiltro, MAP con Haiku por ventanas, REDUCE con Opus por lotes y validación EARS con citas verificadas. El repo se lee en ventanas como fuente citable con sus IDs, y lo de Discord nace como propuesto con prefijo propio. La reconciliación y el outbox transaccional en SQLite van seguidos de entrega idempotente a Discord y a la rama de specs de GitHub."
+    "general": "El bot revisa los foros de cada producto y lee los documentos de especificación de su repositorio. Redacta un documento vivo con historias de usuario, requisitos, decisiones, riesgos y preguntas abiertas, y lo guarda en GitHub. Lo decidido en el repositorio manda. Lo nuevo de Discord entra como propuesta y el responsable lo activa o descarta con un botón. Un mensaje fijado resume el estado y los conflictos se deciden desde el propio chat.",
+    "tecnica": "Un gateway siempre conectado (comandos, botones, formularios, disparo por actividad) y un worker como proceso hijo. Pipeline: descubrimiento, ingesta con cursores, prefiltro, MAP con Haiku por ventanas, REDUCE con Opus por lotes y validación EARS con citas verificadas. El repo es fuente citable con sus IDs y lo de Discord nace como propuesto con prefijo propio. Reconciliación y outbox transaccional en SQLite, y entrega idempotente a Discord y a la rama de specs de GitHub."
   },
   "result": {
-    "general": "El equipo obtiene una especificación siempre actualizada, alineada con su código y aprobada punto por punto en Discord, sin redactarla a mano. El repositorio contiene varias versiones de la especificación de productos piloto generadas por el propio bot, con correcciones aplicadas tras la revisión del equipo.",
+    "general": "El equipo obtiene una especificación siempre actualizada, alineada con su código y aprobada punto por punto en Discord, sin redactarla a mano. Puede ver su estado de un vistazo, resolver contradicciones y retirar puntos erróneos sin salir del chat. El repositorio contiene varias versiones de la especificación de productos piloto generadas por el propio bot.",
     "tecnica": "Desplegado en Railway con volumen persistente y usado de forma continua sobre productos reales. Ha producido y commiteado varias versiones de specs con historias de usuario, requisitos EARS, ADRs y preguntas abiertas. Decenas de ficheros de tests Vitest sin red y CI en cada cambio propuesto con análisis de seguridad CodeQL. `npm run build` compila con tipado estricto y es lo que corre en producción."
   },
   "role": "Diseño y desarrollo end-to-end: documento de diseño, plan de implementación, arquitectura, código, tests, despliegue en Railway y operación del bot en el servidor de GG Forge, incluida la migración a credenciales de GitHub de mínimo privilegio. Desarrollo asistido por agentes de IA (Claude Code) con revisión propia.",
@@ -33,8 +33,8 @@
       "tecnica": "Trazabilidad obligatoria como defensa anti-alucinación: los identificadores citados se validan contra los de la ventana enviada, las afirmaciones con fuentes inventadas o fuera de alcance se descartan y se cuentan en el informe, y un descarte masivo aborta la publicación. Los lotes de REDUCE acotan el documento vigente al contexto del modelo, con tope de salida configurado."
     },
     {
-      "general": "El bot puede proponer limpiar el foro: si un mensaje quedó superado por lo decidido, pide permiso para borrarlo. Solo lo borra si el responsable acepta, y deja constancia de qué se retiró y por qué.",
-      "tecnica": "Detección determinista sin IA, calculada desde la base de datos: un mensaje está superado si todo lo extraído de él se descartó o entró en conflicto con algo activo. Se propone con autor, extracto, enlace y motivo, con botones de borrar o conservar restringidos al rol aprobador. Al borrar deja una nota en el hilo, y el mensaje propuesto deja de leerse."
+      "general": "Todo se gobierna desde Discord, con permiso del responsable: un mensaje fijado resume el estado de la spec, cada contradicción sale con botones para quedarse con lo anterior o con lo nuevo, y un formulario permite retirar puntos erróneos explicando el motivo. El bot también propone borrar mensajes superados, solo si se acepta.",
+      "tecnica": "Mensaje fijado de estado editado en cada entrega. Conflictos publicados con botones restringidos al rol aprobador: elegir lo nuevo cambia el punto pero deja la spec en revisión con registro de cambios, y los conflictos que ya no se pueden decidir se cierran solos. «Corregir» abre un formulario que marca puntos obsoletos con motivo y autor, sin reescribir cuerpos sin origen. La limpieza de mensajes superados se calcula sin IA desde la base de datos."
     },
     {
       "general": "Si algo falla a mitad (la IA, Discord o GitHub), no se pierde trabajo ni se paga dos veces: el bot reintenta lo pendiente. Además, puede aprovechar una suscripción de IA ya contratada, pasa al siguiente proveedor si uno falla y limita el gasto.",
@@ -55,7 +55,8 @@
     "Testing automatizado e integración continua",
     "Despliegue en la nube",
     "Seguridad y mínimo privilegio",
-    "Gestión de requisitos (Spec-Driven Development)"
+    "Gestión de requisitos (Spec-Driven Development)",
+    "Diseño de flujos de aprobación"
   ],
   "stack": [
     "TypeScript",
@@ -105,6 +106,10 @@
     {
       "week": "2026-11-16",
       "text": "El bot ahora toma como base la documentación del código del producto y trata lo que sale de Discord como propuesta. Cada propuesta se activa o descarta con un botón, y el bot puede ofrecer borrar mensajes superados del foro, solo con permiso. Se corrigieron además varios fallos de lectura y límites, y las especificaciones se guardan en una rama propia."
+    },
+    {
+      "week": "2026-11-30",
+      "text": "El equipo ya puede gestionar la especificación sin salir de Discord: un mensaje fijado resume su estado, las contradicciones aparecen con botones para decidirlas, un formulario permite retirar puntos erróneos con su motivo y los conflictos que ya no se pueden decidir se cierran solos. Además se corrigió una vulnerabilidad en una librería."
     }
   ]
 }
