@@ -7,42 +7,42 @@
   "category": "Web y apps",
   "status": "En desarrollo",
   "pitch": {
-    "general": "Un producto de GG Forge: sistema de punto de venta para bares en Colombia, en web y Android, que cubre desde las mesas y el cobro hasta la factura electrónica.",
-    "tecnica": "POS multi-bar con servidor en Go y contrato OpenAPI, web y Android en React con Capacitor, tiempo real por SSE, modo sin internet y facturación electrónica conectada directo a la autoridad tributaria."
+    "general": "Un producto de GG Forge: sistema de punto de venta para bares, en web y Android, que cubre desde las mesas y el cobro hasta la factura electrónica, las compras, la utilidad del negocio, los domicilios y la carta por QR.",
+    "tecnica": "POS multi-bar con servidor en Go y contrato OpenAPI, web y Android en React con Capacitor, tiempo real por SSE reanudable, modo sin internet, facturación electrónica directa a la autoridad tributaria, impresión local y cobro con pasarelas intercambiables."
   },
   "problem": {
-    "general": "Los bares trabajan de noche, con mucha rotación, cuentas abiertas, pagos repartidos entre varias personas, inventario de licores por medidas y obligaciones de facturación electrónica. Muchas herramientas son genéricas, dependen del internet o resultan caras para su tamaño.",
-    "tecnica": "Hay que modelar jornadas nocturnas que cruzan la medianoche, cuentas con pagos mixtos y abonos, inventario por receta y documentos fiscales con firma y plazos. Todo debe funcionar con varios dispositivos a la vez y con cortes de internet."
+    "general": "Los bares trabajan de noche, con mucha rotación, cuentas abiertas, pagos repartidos entre varias personas, inventario de licores por medidas y obligaciones de facturación electrónica. Además, el dueño necesita saber cuánto gana de verdad, y muchas herramientas son genéricas, dependen del internet o resultan caras para su tamaño.",
+    "tecnica": "Hay que modelar jornadas nocturnas que cruzan la medianoche, cuentas con pagos mixtos y abonos, inventario por receta, compras a crédito, costos y utilidad por producto, y documentos fiscales con firma y plazos. Todo debe funcionar con varios dispositivos a la vez, con cortes de internet, con impresoras locales y con tráfico público abierto a clientes."
   },
   "solution": {
-    "general": "Una aplicación para el personal con mesas en vivo, pedidos a barra o cocina, cobro con pagos mixtos y parciales, cierre de caja, insumos por receta, reservas con anticipo y reportes. Los clientes escanean un QR para ver la carta, pedir, pagar desde el celular y proponer canciones. Está en español, inglés y portugués.",
-    "tecnica": "Un binario Go (Huma v2, pgx, sqlc, goose, PostgreSQL) sirve el API, el SSE, la carta QR renderizada en servidor y la web embebida. Los eventos viajan por LISTEN/NOTIFY, así que funciona con varias instancias. La web usa React 19, TanStack y Tailwind, con cola offline en IndexedDB y service worker. Los tipos de la web se generan desde el OpenAPI."
+    "general": "Una aplicación para el personal con mesas en vivo sobre un plano que se puede reorganizar, pedidos a barra o cocina, cobro con pagos mixtos y parciales, caja con entrega entre turnos, insumos por receta, proveedores y compras a crédito, reservas, domicilios, promociones y reportes de utilidad, gastos y metas. Los clientes escanean un QR para ver la carta, pedir, pagar, acumular puntos y proponer canciones. Incluye roles con permisos a medida, asistente de ayuda y soporte en el panel. Está en tres idiomas y admite varios países.",
+    "tecnica": "Un binario Go (Huma v2, pgx, sqlc, goose, PostgreSQL) sirve el API, el SSE, la carta QR renderizada en servidor y la web embebida. Los eventos viajan por LISTEN/NOTIFY y el cliente reanuda con cursor. La web usa React 19, TanStack y Tailwind, con cola offline y service worker. Los permisos de roles personalizados los exige el servidor. Un agente local en Go imprime y abre el cajón. Los tipos se generan desde el OpenAPI."
   },
   "result": {
-    "general": "El producto está avanzado y ya tiene portada pública, términos del servicio, factura electrónica con su nota de corrección, entrega de la factura por correo y copias de seguridad cifradas. Se prueba en un entorno de pruebas previo al lanzamiento comercial.",
-    "tecnica": "Hay CI con tests del servidor con detector de carreras, govulncheck, Biome, Knip, Vitest, tests de propiedades (rapid y fast-check) y E2E con Playwright repartidos en paralelo. Copia nocturna cifrada de la base, archivo de XML fiscales con bloqueo de retención y despliegue en contenedor único. No se publican métricas de uso."
+    "general": "El producto está avanzado: tiene portada pública, factura electrónica con nota de corrección, copias de seguridad cifradas, soporte integrado, cobro automático de la suscripción, domicilios, asistente con IA, informes de utilidad y paquete mensual para el contador. Se prueba en un entorno previo al lanzamiento comercial.",
+    "tecnica": "Hay CI con tests del servidor con detector de carreras, govulncheck, Biome, Knip, Vitest, tests de propiedades y E2E con Playwright, incluido un caso de red lenta. Hay copia nocturna cifrada, archivo de XML fiscales con bloqueo de retención, purgas periódicas, cierre ordenado del flujo SSE al apagar una instancia, y despliegue en contenedor único. No se publican métricas de uso."
   },
-  "role": "Desarrollo integral del producto en GG Forge: decisiones de arquitectura (documentadas en ADR), backend en Go, web y app Android, integración de facturación electrónica, infraestructura, CI y pruebas automatizadas.",
+  "role": "Desarrollo integral del producto en GG Forge: decisiones de arquitectura (documentadas en ADR), backend en Go, web y app Android, extensión de navegador, agente de impresión, integración de facturación electrónica y de cobros, infraestructura, seguridad, CI y pruebas automatizadas.",
   "highlights": [
     {
       "general": "Factura electrónica de venta y documentos equivalentes, con notas de corrección y entrega al comprador por correo, hechos con conexión directa a la autoridad tributaria.",
       "tecnica": "XML UBL 2.1, firma XAdES, CUFE/CUDE, cliente SOAP con WS-Security, despachador con reintentos y contingencia de 48 h, y archivo de XML en almacenamiento con Bucket Lock."
     },
     {
-      "general": "Todo se actualiza al instante entre los equipos del bar, y el sistema sigue funcionando cuando se cae el internet.",
-      "tecnica": "SSE por bar sobre LISTEN/NOTIFY de Postgres para multi-instancia, recarga por mesa, cola de operaciones en IndexedDB con idempotency keys y reenvío al reconectar."
+      "general": "Gestión del negocio más allá de la caja: proveedores, compras a crédito con abonos, gastos, utilidad y margen por producto, metas de venta y un paquete mensual listo para el contador.",
+      "tecnica": "Módulos de compras con condición de pago, abonos y anulación; gastos y utilidad neta por jornada y producto; metas por periodo; exportación mensual para contabilidad; importación de la carta desde archivos de otros sistemas."
     },
     {
-      "general": "La carta por QR permite a los clientes pedir, pagar desde el celular, unirse a la mesa y sugerir canciones, con control del bar sobre quién participa.",
-      "tecnica": "Carta renderizada en servidor con tiempo real por SSE, sesión de mesa con dueño y solicitudes de unión, bloqueo de dispositivos, límites y caché, y cola de canciones con reproductor y programación por franja."
+      "general": "Todo se actualiza al instante entre los equipos del bar, y el sistema sigue funcionando cuando se cae el internet. Si la conexión se interrumpe, se retoma sin perder lo pendiente.",
+      "tecnica": "SSE por bar sobre LISTEN/NOTIFY de Postgres para multi-instancia, reanudación con cursor, cierre ordenado antes de reinicios, cola de operaciones en IndexedDB con idempotency keys y reenvío al reconectar."
     },
     {
-      "general": "Producto completo en tres idiomas, con asistente de configuración y diseño pensado para celular.",
-      "tecnica": "i18n en web, servidor, carta QR, avisos push y alertas (es/en/pt), mensajes de error según el idioma del cliente y contrato OpenAPI verificado en CI."
+      "general": "La carta por QR permite al cliente pedir, pagar su parte o toda la cuenta, unirse a la mesa, ver sus puntos y sugerir canciones. Los domicilios del bar se piden por un enlace público con seguimiento.",
+      "tecnica": "Carta renderizada en servidor con SSE, sesión de mesa con dueño, bloqueo de dispositivos, límites y caché. Puntos y ranking de clientes, promociones con descuento y disponibilidad derivada del inventario por receta."
     },
     {
-      "general": "Calidad cuidada: muchas pruebas automáticas y decisiones técnicas registradas por escrito.",
-      "tecnica": "Tests de propiedades, E2E en Docker, tests estables sin dependencia de orden, 10 ADR, migraciones versionadas y actualización de Go por vulnerabilidades en la biblioteca estándar."
+      "general": "Producto cuidado en seguridad y calidad: roles con permisos a medida, protección contra bots, auditoría con correcciones, asistente de ayuda con IA, muchas pruebas automáticas y decisiones técnicas registradas por escrito. Preparado para operar en varios países.",
+      "tecnica": "Roles personalizados con permisos validados en servidor, anti-bots en formularios públicos, guardián de enmascarado de rutas con token, tests de propiedades, E2E en Docker, 10 ADR, migraciones expand/contract, i18n es/en/pt, doble moneda y contrato OpenAPI verificado en CI."
     }
   ],
   "skills": [
@@ -51,11 +51,13 @@
     "Desarrollo backend",
     "Aplicaciones web y móviles",
     "Facturación electrónica",
+    "Integración de pagos",
     "Sistemas en tiempo real",
+    "Seguridad de aplicaciones",
     "Internacionalización",
+    "Integración de inteligencia artificial",
     "Pruebas automatizadas",
-    "Integración continua y despliegue",
-    "Diseño de bases de datos"
+    "Integración continua y despliegue"
   ],
   "stack": [
     "Go",
@@ -70,6 +72,8 @@
     "TanStack Router y Query",
     "Tailwind CSS",
     "Capacitor (Android)",
+    "Extensión de navegador",
+    "Agente de impresión en Go",
     "Server-Sent Events",
     "IndexedDB y service worker",
     "Playwright",
@@ -82,23 +86,33 @@
   "components": [
     {
       "name": "Servidor",
-      "general": "Cerebro del sistema: guarda la información, calcula las cuentas, emite los documentos fiscales y avisa en vivo a todos los equipos.",
-      "tecnica": "Binario Go con API tipado, SSE, despachador fiscal, carta QR en plantillas y web embebida con go:embed."
+      "general": "Cerebro del sistema: guarda la información, calcula las cuentas, emite los documentos fiscales, procesa cobros, gestiona compras, domicilios y avisa en vivo a todos los equipos.",
+      "tecnica": "Binario Go con API tipado, SSE reanudable, despachador fiscal, pasarelas de cobro intercambiables, carta QR en plantillas y web embebida con go:embed."
     },
     {
       "name": "Web y app Android",
-      "general": "Aplicación para el personal del bar: mesas, cobros, caja, insumos, reportes y ajustes. Funciona en navegador y en Android.",
+      "general": "Aplicación para el personal del bar: mesas, cobros, caja, insumos, compras, domicilios, canciones, soporte, reportes y ajustes. Funciona en navegador y en Android.",
       "tecnica": "React con TypeScript estricto y Capacitor, con modo sin conexión y tipos generados desde el contrato del servidor."
     },
     {
       "name": "Carta QR",
-      "general": "Página que ve el cliente en su celular: carta, pedidos, cuenta, pago y canciones.",
+      "general": "Página que ve el cliente en su celular: carta, pedidos, cuenta, pago, puntos y canciones.",
       "tecnica": "HTML del servidor con tiempo real por SSE, pestañas, sesión de mesa y soporte de tres idiomas."
+    },
+    {
+      "name": "Agente de impresión",
+      "general": "Programa instalado en el computador del bar que imprime comandas y recibos y abre el cajón de dinero.",
+      "tecnica": "Ejecutable en Go para Windows con impresoras USB, atado a una caja, con reintentos al abrir el cajón y reconexión rápida al SSE."
+    },
+    {
+      "name": "Extensión de navegador",
+      "general": "Complemento que permite al personal agregar videos a la cola de canciones con un botón, sin copiar enlaces.",
+      "tecnica": "Extensión que inyecta un botón en cada miniatura y se instala por descarga directa, también en Edge."
     },
     {
       "name": "Pruebas E2E",
       "general": "Recorridos automáticos que prueban la aplicación como la usaría una persona.",
-      "tecnica": "Playwright en Docker, partido en dos mitades en CI."
+      "tecnica": "Playwright en Docker, partido en dos mitades en CI, con escenario de red lenta."
     }
   ],
   "milestones": [
@@ -112,7 +126,15 @@
     },
     {
       "week": "2026-11-16",
-      "text": "Los clientes ya pueden pagar desde el celular. La carta QR pasó a pestañas, con sesión de mesa y tiempo real, y el bar puede bloquear dispositivos. También llegaron la música de la casa por franjas, los Ajustes en grupos y varias mejoras de velocidad."
+      "text": "Los clientes pueden pagar toda la cuenta o solo lo suyo desde la carta del QR, y el bar sabe al instante qué se agotó según sus insumos. Se sumaron soporte con el equipo dentro del panel, música con mejores reglas de cola, extensión de navegador, cobro automático de la suscripción y una auditoría de seguridad."
+    },
+    {
+      "week": "2026-11-23",
+      "text": "Se añadieron domicilios propios del bar con pedido por enlace público, un asistente de ayuda con IA, el soporte para otros países con doble moneda, impresión en el computador del bar con cajón monedero, alertas diarias al dueño y lista de compras sugerida de insumos."
+    },
+    {
+      "week": "2026-11-30",
+      "text": "Se sumó la gestión del negocio: proveedores y compras a crédito, gastos, utilidad y margen, metas de venta y un paquete mensual para el contador. También llegaron roles con permisos a medida, entrega de caja entre personas, plano de mesas editable, puntos de cliente y promociones."
     }
   ]
 }
