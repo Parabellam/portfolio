@@ -135,6 +135,10 @@
     {
       "week": "2026-11-30",
       "text": "Se sumó la gestión del negocio: proveedores y compras a crédito, gastos, utilidad y margen, metas de venta y un paquete mensual para el contador. También llegaron roles con permisos a medida, entrega de caja entre personas, plano de mesas editable, puntos de cliente y promociones."
+    },
+    {
+      "week": "2026-12-07",
+      "text": "Tras una jornada de prueba y una revisión del producto, se corrigieron muchos detalles de cobro, fiado, propinas, anulaciones, canciones y reportes. Además, el pago desde el celular ahora entrega comprobante, la carta QR se rediseñó y se puede pasar el inventario desde otro sistema con su contenido y costo."
     }
   ]
 }

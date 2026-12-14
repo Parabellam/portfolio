@@ -110,6 +110,10 @@
     {
       "week": "2026-11-30",
       "text": "El equipo ya puede gestionar la especificación sin salir de Discord: un mensaje fijado resume su estado, las contradicciones aparecen con botones para decidirlas, un formulario permite retirar puntos erróneos con su motivo y los conflictos que ya no se pueden decidir se cierran solos. Además se corrigió una vulnerabilidad en una librería."
+    },
+    {
+      "week": "2026-12-07",
+      "text": "Se añadió un registro periódico del consumo de memoria del servicio, para vigilar su estabilidad en funcionamiento continuo y detectar a tiempo cualquier crecimiento anómalo."
     }
   ]
 }

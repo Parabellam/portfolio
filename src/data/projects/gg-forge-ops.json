@@ -178,6 +178,10 @@
     {
       "week": "2026-12-02",
       "text": "El Asistente IA permite corregir una orden antes de confirmarla. Las alertas de consumo traen botones para asumir o silenciar, el standup respeta festivos por persona y un botón relanza las auditorías de código frenadas por el tope semanal. Las copias comprimen adjuntos y avisan si desaparece un rol."
+    },
+    {
+      "week": "2026-12-07",
+      "text": "Operaciones deja de abrir alertas por los reinicios normales de las bases de datos y, en un entorno de pruebas, solo avisa si la conexión sigue caída más de dos minutos. Se retiró de la vigilancia un producto en pausa. Se simplificó la conexión del soporte de dos productos con Discord, sin exponer ningún valor secreto. El servidor ganó un foro de producto y la empresa sumó una guía de SEO."
     }
   ]
 }

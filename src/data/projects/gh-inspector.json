@@ -111,6 +111,10 @@
     {
       "week": "2026-11-30",
       "text": "Cuando el límite semanal de consumo frena una revisión, el dueño puede ahora lanzarla igualmente con un botón «Ejecutar de todas formas», sin alterar los límites habituales. También se ajustó el orden de las comprobaciones automáticas para que se lancen tras la revisión."
+    },
+    {
+      "week": "2026-12-07",
+      "text": "El bot ganó un segundo uso: un radar que dos veces por semana investiga herramientas parecidas a las de un proyecto de la empresa y publica el informe en el foro del equipo, sin depender de que un ordenador esté encendido. Incluye horas de respaldo y un modo de prueba que comprueba que la IA arranca antes de publicar nada."
     }
   ]
 }
