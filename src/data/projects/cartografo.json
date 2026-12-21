@@ -114,6 +114,10 @@
     {
       "week": "2026-12-07",
       "text": "Se añadió un registro periódico del consumo de memoria del servicio, para vigilar su estabilidad en funcionamiento continuo y detectar a tiempo cualquier crecimiento anómalo."
+    },
+    {
+      "week": "2026-12-14",
+      "text": "Se afinó la calidad de las especificaciones generadas. Si se edita un archivo de documentación ya leído, el bot corrige lo que tenía en lugar de duplicarlo, y los puntos casi idénticos ya no reciben otro identificador. Además se depuró una especificación piloto: se retiraron duplicados, falsos y preguntas ya respondidas, y se restauró lo aprobado."
     }
   ]
 }

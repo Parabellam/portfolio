@@ -139,6 +139,10 @@
     {
       "week": "2026-12-07",
       "text": "Tras una jornada de prueba y una revisión del producto, se corrigieron muchos detalles de cobro, fiado, propinas, anulaciones, canciones y reportes. Además, el pago desde el celular ahora entrega comprobante, la carta QR se rediseñó y se puede pasar el inventario desde otro sistema con su contenido y costo."
+    },
+    {
+      "week": "2026-12-14",
+      "text": "Se cerró una ronda grande de revisión de calidad con decenas de correcciones en cobros, carta QR, caja, reservas, reportes y asistente de ayuda. Además, las botellas se pueden vender enteras o por shots, los gastos fijos se registran solos cada mes y los clientes pueden calificar su visita. Las listas largas ahora cargan por páginas."
     }
   ]
 }

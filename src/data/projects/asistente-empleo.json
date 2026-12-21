@@ -8,19 +8,19 @@
   "status": "En desarrollo",
   "pitch": {
     "general": "Un asistente que reúne ofertas de empleo de portales, correo, Telegram y WhatsApp, descarta las que no encajan contigo y prepara las postulaciones, pero la última palabra es siempre tuya: tú revisas y apruebas antes de enviar.",
-    "tecnica": "Plataforma multi-app en TypeScript (NestJS + Playwright, Expo/React Native, Tauri y un backend serverless en Cloudflare Workers con cobro en dólares y en pesos) que reúne ofertas de siete portales y de mensajería, las filtra y prepara postulaciones con IA multiproveedor, con revisión humana antes de cada envío."
+    "tecnica": "Plataforma multi-app en TypeScript (NestJS + Playwright, Expo/React Native, Tauri y un backend serverless en Cloudflare Workers con cobro en dólares y en pesos) que reúne ofertas de ocho portales y de mensajería, las filtra y prepara postulaciones con IA multiproveedor, con revisión humana antes de cada envío."
   },
   "problem": {
     "general": "Las ofertas están dispersas: portales de empleo, alertas por correo, canales de Telegram y grupos de WhatsApp. Revisarlas consume horas, hay que responder una y otra vez las mismas preguntas y es fácil postularse a vacantes que no encajan con tu perfil o abrir enlaces dudosos.",
-    "tecnica": "Cada portal (LinkedIn, Computrabajo, Magneto, Get on Board, ticjob, Indeed, Upwork) tiene su propio flujo y API no documentada, y los formularios de empresas cambian sin aviso. Las ofertas de mensajería llegan como texto libre. Hay que manejar sesiones reales con seguridad, no inventar respuestas, no poner en riesgo la cuenta del usuario y no exponerlo a enlaces maliciosos."
+    "tecnica": "Cada portal (LinkedIn, Computrabajo, Magneto, Get on Board, ticjob, Indeed, Upwork, Torre) tiene su propio flujo y API no documentada, y los formularios de empresas cambian sin aviso. Las ofertas de mensajería llegan como texto libre. Hay que manejar sesiones reales con seguridad, no inventar respuestas, no poner en riesgo la cuenta del usuario y no exponerlo a enlaces maliciosos."
   },
   "solution": {
-    "general": "El asistente busca en siete portales y también lee alertas de correo, canales públicos de Telegram y, desde el celular, los grupos de WhatsApp que tú elijas. Descarta ofertas por idioma, modalidad, tecnologías, estudios exigidos o salario, y prepara cada postulación con respuestas que aprende de ti; si no sabe algo, pregunta. En sitios de empresas deja el formulario en «Listo para enviar» para que tú lo envíes. Revisa los enlaces antes de abrirlos. Planes Basic y Pro, con pago en dólares o en pesos colombianos.",
+    "general": "El asistente busca en ocho portales y también lee alertas de correo, canales públicos de Telegram y, desde el celular, los grupos de WhatsApp que tú elijas. Descarta ofertas por idioma, modalidad, tecnologías, estudios exigidos o salario, y prepara cada postulación con respuestas que aprende de ti; si no sabe algo, pregunta. En sitios de empresas deja el formulario en «Listo para enviar» para que tú lo envíes. Revisa los enlaces antes de abrirlos. Planes Basic y Pro, con pago en dólares o en pesos colombianos.",
     "tecnica": "Backend NestJS local (SQLite/TypeORM) con adaptadores por portal (Playwright, HTTP + HTML, APIs JSON). Mensajería: correo reenviado, Telegram y notificaciones de Android subidas cifradas; la IA extrae las ofertas. Autocompletado en tres capas con fallback entre 9 proveedores de IA con llave del usuario. Enlaces revisados con Web Risk y una lista pública de phishing local. Tauri v2 para escritorio; nube en Workers (Hono, Durable Objects) con Auth0, Paddle y Wompi, sincronización y relay cifrado. Conector MCP opcional para Claude Code."
   },
   "result": {
     "general": "El usuario pasa de buscar y llenar formularios a mano a revisar y aprobar postulaciones ya preparadas, desde el PC o el celular. El historial guarda lo que se respondió en cada postulación. Hay dos planes: Basic para el escritorio y Pro con control desde el celular y evaluación de ofertas con tope mensual. Se puede pagar en dólares o, desde Colombia, en pesos con tarjeta o Nequi. Hoy los cobros de la pasarela internacional funcionan en modo de pruebas.",
-    "tecnica": "Monorepo con aplicaciones separadas (backend local, app Expo web/Android, envoltorio Tauri para Windows y Linux, Worker en la nube, conector MCP) y workflows de GitHub Actions por pieza: lint, typecheck, pruebas unitarias y e2e, pruebas del Worker en el runtime real de Workers, APK firmado y paquete .deb. Actualizador del escritorio con instaladores firmados (versión 0.3.49 al cierre de esta revisión) y más de 600 commits en pocas semanas, con miles de casos de prueba."
+    "tecnica": "Monorepo con aplicaciones separadas (backend local, app Expo web/Android, envoltorio Tauri para Windows y Linux, Worker en la nube, conector MCP) y workflows de GitHub Actions por pieza: lint, typecheck, pruebas unitarias y e2e, pruebas del Worker en el runtime real de Workers, APK firmado y paquete .deb. Actualizador del escritorio con instaladores firmados (versión 0.3.57 al cierre de esta revisión) y más de 600 commits en pocas semanas, con miles de casos de prueba."
   },
   "role": "Diseño y desarrollo end-to-end: producto, modelo de planes y cobro en dos pasarelas, arquitectura, backend local y en la nube, app móvil/web con módulo nativo de Android, empaquetado de escritorio, conector para Claude, CI/CD, publicación de versiones y documentación.",
   "highlights": [
@@ -38,7 +38,7 @@
     },
     {
       "general": "Permite, si el usuario lo activa, que el asistente Claude maneje la app por él: revisar alertas, ordenar su perfil o lanzar búsquedas. Nunca ve claves ni pagos, y el interruptor se apaga cuando se quiera.",
-      "tecnica": "Servidor MCP que habla con el backend local con una llave dedicada, creada al activar el interruptor y borrada al apagarlo. Solo abre las rutas marcadas con un decorador, con una lista exacta verificada por pruebas; excluye credenciales, pagos, sincronización y topes."
+      "tecnica": "Servidor MCP que habla con el backend local con una llave dedicada, creada al activar el interruptor y borrada al apagarlo. Solo abre las rutas marcadas con un decorador, con una lista exacta verificada por pruebas; excluye credenciales, pagos y sincronización."
     },
     {
       "general": "El celular funciona como control remoto del PC: inicia búsquedas, muestra el progreso, activa WhatsApp con un toque y permite aprobar postulaciones.",
@@ -126,6 +126,10 @@
     {
       "week": "2026-12-07",
       "text": "Semana de mucho avance: pago en pesos colombianos junto al pago internacional, un conector para que Claude maneje la app con permiso del usuario, revisión de enlaces reforzada con una lista pública de fraudes, logo nuevo y mejoras al formulario de LinkedIn y al agente en sitios de empresas. Escritorio pasó de la 0.3.25 a la 0.3.49."
+    },
+    {
+      "week": "2026-12-14",
+      "text": "Torre se suma como octavo portal de búsqueda, con postulación asistida en el sitio externo. Se afinaron los descartes (ofertas cerradas o que piden tecnologías que el usuario no tiene) y se reconocen más formularios de empresas. Se corrigieron lecturas erróneas en alertas por correo. Escritorio pasó de la 0.3.50 a la 0.3.57."
     }
   ]
 }
