@@ -7,42 +7,42 @@
   "category": "Automatización e IA",
   "status": "En producción",
   "pitch": {
-    "general": "Un equipo de ocho asistentes automáticos que llevan la oficina digital de una empresa en Discord: organizan el espacio de trabajo, lo protegen, hacen copias de seguridad, vigilan los sistemas, recuerdan pagos, reciben a clientes y personal en su idioma, atienden pedidos en lenguaje natural y responden dudas sobre los productos.",
-    "tecnica": "Ecosistema de ocho bots Python (discord.py, asyncio) en Railway con Docker: seis comparten un solo proceso con supervisor, y el observador de operaciones y el cron de respaldos corren aparte. Infraestructura como código para Discord, anti-nuke, detección de secretos, respaldos cifrados, observabilidad, onboarding multilingüe, portal de clientes, RAG y órdenes por IA, sobre una librería compartida."
+    "general": "Un equipo de siete asistentes automáticos que llevan la oficina digital de una empresa en Discord: la organizan y protegen, hacen copias de seguridad, vigilan sistemas y pagos, reciben a clientes y personal en su idioma y atienden pedidos en español.",
+    "tecnica": "Siete bots en Python (discord.py, asyncio) sobre una librería común en Railway con Docker: cinco comparten un proceso con supervisor, y el de operaciones y el cron de respaldos corren aparte."
   },
   "problem": {
     "general": "Una empresa pequeña que usa Discord como oficina acumula trabajo manual y riesgos: permisos mal puestos que dejan ver información sensible, contraseñas pegadas por error, fallos de producción que nadie ve a tiempo, pagos que vencen sin aviso, solicitudes de clientes que se pierden y personas que entran o salen sin un control ordenado. Si el servidor se borra o se ataca, no hay copia de seguridad.",
-    "tecnica": "Discord no ofrece control de versiones de su estructura ni de sus permisos, ni protección frente a cambios masivos, ni detección de credenciales filtradas, ni respaldos. Las alertas de despliegue llegan dispersas, y las altas, bajas, vencimientos, gastos, standups y el acceso de clientes dependen de la memoria de los fundadores. Con varios bots, además, las credenciales se multiplican y cada servicio suma coste de memoria."
+    "tecnica": "Discord no ofrece control de versiones de su estructura ni de sus permisos, ni protección frente a cambios masivos, ni detección de credenciales filtradas, ni respaldos. Las alertas de despliegue llegan dispersas, y las altas, bajas, vencimientos, gastos y el acceso de clientes dependen de la memoria de los fundadores. Con varios bots, además, las credenciales se multiplican y cada servicio suma coste de memoria."
   },
   "solution": {
-    "general": "Cada tarea la hace un bot especializado con un nombre que describe su oficio: Estructura del Servidor mantiene la organización desde un archivo revisable; Zonas Protegidas frena ataques; Detector de Credenciales retira claves pegadas; Copias de Seguridad cifra respaldos; Operaciones vigila errores, recursos, gastos y vencimientos; Accesos y Clientes recibe a cada persona; Preguntas de Producto cita la documentación; el Asistente IA convierte pedidos en español en órdenes. Cada bot tiene solo los permisos que necesita.",
-    "tecnica": "Permisos de Discord mínimos y exactos (solo dos con Administrator, bajo supervisión del bot de protección). Seis bots comparten un proceso y un servicio: un anfitrión da a cada uno su vista del entorno (solo sus variables), conserva token, permisos y latido propios y reinicia solo al que caiga con espera creciente. Respaldos (cron) y Operaciones siguen aparte. La lógica de decisión es pura y se testea sin red. La librería compartida centraliza configuración, alertas, IA con respaldo entre tres proveedores y GitHub con tokens de 1 hora."
+    "general": "Cada tarea la hace un bot especializado: Estructura del Servidor mantiene la organización desde un archivo revisable; Zonas Protegidas frena ataques; Detector de Credenciales retira claves pegadas; Copias de Seguridad cifra respaldos; Operaciones vigila errores, consumo, gastos y vencimientos; Accesos y Clientes recibe a cada persona; el Asistente IA convierte pedidos en español en órdenes. Cada bot tiene solo los permisos que necesita.",
+    "tecnica": "Permisos de Discord mínimos y exactos. Cinco bots comparten proceso y servicio: un anfitrión entrega a cada uno solo sus variables de entorno, conserva token, permisos y latido propios y reinicia solo al que caiga, con espera creciente. Operaciones queda aparte para avisar si ese servicio cae, y los respaldos corren como cron. La lógica de decisión es pura y se prueba sin red. La librería compartida centraliza configuración, alertas, IA con respaldo entre tres proveedores y acceso a GitHub con tokens temporales."
   },
   "result": {
-    "general": "La empresa funciona con una oficina digital ordenada y vigilada las 24 horas: los cambios de organización se proponen, revisan y aplican con historial, cada persona nueva pasa por una sala privada en su idioma y cada cliente tiene su propio foro. Los riesgos de seguridad se corrigen en segundos, las copias son automáticas y cada cambio en pagos y gastos queda con su autor y su motivo. Los fundadores reciben avisos útiles en lugar de ruido.",
-    "tecnica": "Sistema en producción: el repo de estructura acumula cientos de commits automáticos y las aplicaciones registradas se ejecutan sin errores. Más de 800 funciones de test con pytest (onboarding y portal de clientes concentran más de 300), tests de propiedad con Hypothesis en la censura de secretos, análisis estático con CodeQL (ya corrigió una expresión regular vulnerable) y pruebas en cada PR; despliegue continuo. Menos RAM al unir bots y sin caché de mensajes. Tras un incidente se rotaron todas las credenciales con scripts que verifican cada token."
+    "general": "La empresa cuenta con una oficina digital ordenada y vigilada: los cambios de organización se proponen, revisan y aplican con historial, cada persona nueva pasa por una sala privada en su idioma y cada cliente tiene su propio espacio. Las claves pegadas se retiran al instante, las copias son automáticas, cada cambio en pagos y gastos queda con autor y motivo y los fundadores reciben aviso de cada mensaje que llega desde la web.",
+    "tecnica": "Sistema en producción con la estructura del servidor versionada en git. Más de 900 funciones de test con pytest entre los bots activos y la librería (onboarding y portal de clientes concentran más de 300), pruebas de propiedad con Hypothesis en la censura de secretos, análisis estático con CodeQL y pruebas en cada cambio propuesto. Menor consumo de memoria al unir bots. Tras un incidente se rotaron las credenciales con scripts que verifican cada token."
   },
-  "role": "Cofundador de GG Forge. Diseño y desarrollo end-to-end del ecosistema: arquitectura, los bots, la librería compartida, tests, despliegue en Railway (incluida la consolidación de seis bots en un solo proceso y servicio, con su supervisor y la importación verificada de datos), gestión de credenciales, documentación y operación en el servidor real. Desarrollo asistido por IA (Claude Code) en parte de los commits, con revisión propia en rondas sucesivas.",
+  "role": "Cofundador de GG Forge. Diseño y desarrollo de extremo a extremo: arquitectura, los bots, la librería compartida, pruebas, despliegue en Railway (incluida la unión de varios bots en un solo proceso, con supervisor e importación verificada de datos), gestión de credenciales, documentación y operación en el servidor real. Desarrollo asistido por IA (Claude Code) en parte de los cambios, con revisión propia en rondas sucesivas.",
   "highlights": [
     {
-      "general": "Accesos y Clientes: cada persona que llega recibe una sala privada, elige idioma (español, inglés o portugués) y acepta las normas. Un fundador la aprueba como cliente o como equipo; los clientes obtienen su foro propio con la conversación copiada, y las bajas generan una lista de revisión. Ahora también atiende desde Discord las incidencias de soporte que llegan de las apps de un cliente.",
-      "tecnica": "Máquina de estados persistida en SQLite: sala privada con permisos por miembro, textos i18n es/en/pt, copia de la sala al foro del cliente por trozos con Reintentar o Conservar sala, un candado por persona y reconciliación tras reinicios (llegadas y salidas con el bot apagado, tarjetas obsoletas, permisos rehechos). Actas de baja paginadas, respuesta a incidencias de soporte con un token por ambiente y prueba de punta a punta con Discord simulado."
+      "general": "Accesos y Clientes: cada persona que llega recibe una sala privada, elige español, inglés o portugués y acepta las normas. Un fundador la aprueba como cliente o como equipo; cada cliente obtiene su foro y las bajas generan una lista de revisión. También atiende incidencias de soporte de las apps de un cliente y convierte solicitudes de la web en productos.",
+      "tecnica": "Máquina de estados persistida en SQLite: sala privada con permisos por miembro, textos en es/en/pt, copia de la sala al foro del cliente por trozos con reintento, un candado por persona y reconciliación tras reinicios. Actas de baja paginadas, soporte con un token por ambiente, solicitudes web convertidas en dos fases mediante commits y prueba de punta a punta con Discord simulado."
     },
     {
-      "general": "Estructura del Servidor: la organización completa del servidor (roles, canales, permisos) vive en un archivo. Se propone un cambio, el bot enseña qué hará, un fundador lo aprueba con un botón y queda historial de quién cambió qué. Las zonas privadas no se copian a ese historial, ni siquiera el nombre de sus canales. También crea eventos programados del servidor.",
-      "tecnica": "Infraestructura como código con ciclo export → plan → apply: planificador puro y determinista que genera operaciones mínimas (sin id se crea, lo ausente no se toca, borrar es explícito); plan de una sola rama, reintento de tareas fallidas, exportación estable que omite categorías privadas y oculta sus nombres, detección de deriva, «Deshacer» y tareas idempotentes (editar publicaciones, crearlas con etiquetas, crear eventos, anotar ids creados)."
+      "general": "Estructura del Servidor: la organización completa (roles, canales y permisos) vive en un archivo. Se propone un cambio, el bot muestra qué hará, un fundador lo aprueba con un botón y queda historial de quién cambió qué. Las zonas privadas no se copian a ese historial, ni siquiera el nombre de sus canales.",
+      "tecnica": "Infraestructura como código con ciclo exportar, planificar y aplicar: planificador puro y determinista que genera operaciones mínimas (lo ausente no se toca y borrar es explícito), exportación estable que omite categorías privadas, detección de deriva, opción de deshacer y tareas idempotentes. Distingue fallos pasajeros de GitHub, como descargas cortadas, de errores reales."
     },
     {
-      "general": "Zonas Protegidas y Detector de Credenciales: si alguien abre una zona privada, el bot lo deshace en menos de un segundo, aísla al autor y avisa; también frena borrados o expulsiones masivas. El detector retira al instante claves pegadas en el chat, incluidas las de los espacios privados de clientes.",
-      "tecnica": "Bóveda autorreparable por reconciliación idempotente: revierte primero y consulta el audit log después, aplica cuarentena y retira Administrator no autorizado; anti-nuke con ventana deslizante y modo mantenimiento acotado. El detector (26 reglas tipo gitleaks más entropía, nunca guarda el secreto, expresiones sin retroceso exponencial tras el análisis de CodeQL) comparte proceso con el supervisor, con token, permisos y latido propios."
+      "general": "Zonas Protegidas y Detector de Credenciales: si alguien abre una zona privada, el bot lo deshace, aísla al autor y avisa; también frena borrados o expulsiones masivas. El detector retira al instante claves pegadas en el chat, incluidas las de los espacios privados de clientes.",
+      "tecnica": "Bóveda de permisos autorreparable por reconciliación idempotente: revierte primero y consulta el registro de auditoría después, aplica cuarentena y retira el permiso de administrador no autorizado; protección contra cambios masivos con ventana deslizante. El detector combina reglas tipo gitleaks y entropía, nunca guarda el secreto y sus expresiones se endurecieron tras el análisis de CodeQL."
     },
     {
-      "general": "Operaciones y asistente: convierte cientos de errores repetidos en un solo aviso claro, vigila el consumo de los sistemas con botones para asumir o silenciar cada alerta, recuerda vencimientos, compara gastos y organiza el standup respetando festivos. Todo cambio de un pago o gasto exige un motivo. Los fundadores piden cosas en español y el Asistente IA las traduce en órdenes que confirman, o corrigen, con un botón.",
-      "tecnica": "Observabilidad sobre las APIs de Railway y Cloudflare Workers Observability: huella normalizada, regresiones y picos, censura de secretos, enrutado por producto; alertas de CPU, memoria y disco con media móvil y botones. Gastos multimoneda y vencimientos con registro de cambios append-only con motivo exigido también por la base. Asistente: la IA solo elige una acción de un catálogo validado, el código arma la orden, con confirmación, edición previa y topes de uso."
+      "general": "Operaciones y asistente: agrupa errores repetidos en avisos claros, vigila el consumo de los sistemas, recuerda vencimientos, compara gastos y organiza la reunión diaria respetando festivos. Todo cambio de un pago exige un motivo. Los fundadores piden cosas en español y el Asistente IA las traduce en órdenes que confirman o corrigen con un botón.",
+      "tecnica": "Observabilidad sobre las APIs de Railway y Cloudflare Workers: huella normalizada de errores, censura de secretos, enrutado por producto y alertas de recursos con botones. Registro de cambios de solo adición con motivo obligatorio. En el asistente la IA solo elige una acción de un catálogo validado y el código arma la orden, con confirmación, edición previa y topes de uso."
     },
     {
-      "general": "Seguridad y privacidad desde el diseño: cada bot tiene solo los permisos que necesita, las claves de GitHub son temporales, las copias están cifradas de forma que ni el propio bot puede leerlas, los espacios privados de clientes no se filtran a los registros y el asistente nunca revela lo que quien pregunta no puede ver.",
-      "tecnica": "Mínimo privilegio con bitmasks exactos y listas blancas; nunca se asignan roles con permisos de administración o moderación. GitHub App con tokens de 1 h limitados por bot y por permiso (lectura o escritura según el caso), con respaldo a token fijo. Copias con cifrado asimétrico age, Cloudflare R2 y retención de 30 días; Preguntas de Producto con BM25 en Python puro filtrado por permisos de canal y citas obligatorias."
+      "general": "Seguridad y privacidad desde el diseño: cada bot tiene solo los permisos que necesita, las claves de acceso al código son temporales, las copias están cifradas de forma que ni el propio bot puede leerlas y los espacios privados de clientes no se filtran a los registros.",
+      "tecnica": "Mínimo privilegio con máscaras de permisos exactas y listas blancas; nunca se asignan roles con permisos de administración o moderación. GitHub App con tokens de 1 hora limitados por bot y por permiso. Copias con cifrado asimétrico age en Cloudflare R2, retención de 30 días y aviso si la copia cae de forma brusca o desaparece un rol."
     }
   ],
   "skills": [
@@ -55,7 +55,7 @@
     "Infraestructura como código",
     "Integración de APIs de terceros",
     "Experiencia de cliente y onboarding multilingüe",
-    "IA aplicada a la operación y a documentación propia",
+    "IA aplicada a la operación de la empresa",
     "Monitorización y observabilidad",
     "Testing automatizado e integración continua"
   ],
@@ -74,7 +74,6 @@
     "Railway GraphQL API",
     "Cloudflare Workers Observability API",
     "Anthropic Claude / Google Gemini / OpenAI SDKs",
-    "BM25",
     "Docker",
     "Railway",
     "healthchecks.io",
@@ -86,52 +85,47 @@
     {
       "name": "Estructura del Servidor (Arquitecto)",
       "general": "Mantiene la organización del servidor (roles, canales, permisos y eventos) a partir de un archivo que se revisa y aprueba antes de aplicarse.",
-      "tecnica": "Infraestructura como código para Discord: exportación estable a YAML sin canales privados, planificador puro de operaciones mínimas, aprobación por botón, plan de una rama, reintento de tareas fallidas, detección de deriva y tareas idempotentes (incluye eventos programados)."
+      "tecnica": "Infraestructura como código para Discord: exportación a YAML sin canales privados, plan de operaciones mínimas, aprobación por botón, reintentos, detección de deriva y tareas idempotentes."
     },
     {
       "name": "Servidor (estructura)",
-      "general": "Guarda la foto del servidor, cómo debe quedar y el resultado de cada cambio, con historial completo. Incluye foros por producto, un foro de solicitudes y guías para construir productos.",
-      "tecnica": "Repositorio de estado declarativo (actual, deseado, tareas, cambios manuales e informe de la última aplicación) escrito por Estructura del Servidor y usado como auditoría vía git. Incluye foros, guías y scripts de rotación y fijado de referencias de credenciales."
+      "general": "Guarda la foto del servidor, cómo debe quedar y el resultado de cada cambio, con historial completo.",
+      "tecnica": "Estado declarativo en git (actual, deseado, tareas, cambios manuales e informe de la última aplicación), usado como auditoría, con foros, guías y scripts de rotación de credenciales."
     },
     {
       "name": "Zonas Protegidas (Centinela)",
-      "general": "Protege las zonas privadas del servidor, deshace al instante los cambios de permisos no autorizados y frena ataques masivos.",
-      "tecnica": "Bóveda de permisos por reconciliación idempotente, cuarentena del autor con liberación manual, retirada de Administrator no autorizado, anti-nuke con ventana deslizante, modo mantenimiento con tope y resumen diario. Corre en el proceso común."
+      "general": "Protege las zonas privadas del servidor, deshace los cambios de permisos no autorizados y frena ataques masivos.",
+      "tecnica": "Reconciliación idempotente de permisos, cuarentena del autor, retirada de administrador no autorizado, protección contra cambios masivos y modo mantenimiento. Corre en el proceso común."
     },
     {
       "name": "Detector de Credenciales (Sabueso)",
-      "general": "Detecta contraseñas y claves pegadas en el chat, incluidos los espacios privados de clientes, las retira y acompaña a la persona hasta que las cambia.",
-      "tecnica": "Detector puro con 26 reglas tipo gitleaks más entropía sobre texto, embeds y adjuntos, censura de secretos e incidentes persistentes hasta la rotación. Corre en el proceso común, con token, permisos y latido propios."
+      "general": "Detecta contraseñas y claves pegadas en el chat, las retira y acompaña a la persona hasta que las cambia.",
+      "tecnica": "Detector puro con reglas tipo gitleaks y entropía sobre texto, mensajes enriquecidos y adjuntos; incidentes persistentes hasta la rotación. Corre en el proceso común."
     },
     {
       "name": "Copias de Seguridad (Archivista)",
-      "general": "Hace copias automáticas y cifradas del servidor, legibles por personas y útiles para reconstruirlo. Comprime adjuntos para que quepan más y avisa si la copia trae mucho menos que la anterior o si desaparece un rol.",
-      "tecnica": "Cron en Railway: exporta canales, hilos, adjuntos (WebP y gzip, con informe de los omitidos) y estructura vía REST de solo lectura, cifra con age y sube a R2 con retención de 30 días. Conteo de roles, --plan, exclusión de canales y alertas por Discord, correo y healthchecks."
+      "general": "Hace copias automáticas y cifradas del servidor, legibles por personas y útiles para reconstruirlo. Avisa si algo falla o si la copia trae mucho menos que la anterior.",
+      "tecnica": "Cron en Railway: exporta canales, hilos, adjuntos comprimidos y estructura en modo de solo lectura, cifra con age y sube a R2 con retención de 30 días."
     },
     {
       "name": "Operaciones (Capataz)",
-      "general": "Vigila errores y consumo de los sistemas, manda cada error al espacio de su producto, recuerda vencimientos y pagos con registro de cambios, compara gastos, organiza el standup con festivos y relanza auditorías de código con un botón.",
-      "tecnica": "Agrupa errores de Railway y Cloudflare Workers por huella; alertas de recursos con botones; vencimientos y gastos multimoneda con registro de cambios y motivo obligatorio; órdenes de texto, festivos por persona en el standup y botón para relanzar al auditor de repos. Servicio propio."
+      "general": "Vigila errores y consumo de los sistemas, recuerda vencimientos y pagos, compara gastos y organiza la reunión diaria.",
+      "tecnica": "Agrupa errores de Railway y Cloudflare Workers por huella, alertas con botones, gastos multimoneda con registro de cambios y motivo obligatorio. Servicio propio."
     },
     {
       "name": "Accesos y Clientes (Portero)",
-      "general": "Recibe a cada persona en una sala privada y en su idioma, gestiona altas y bajas, da a cada cliente su foro propio, atiende incidencias de soporte y convierte las solicitudes de la web en productos con un botón.",
-      "tecnica": "Onboarding es/en/pt con estado en SQLite, aprobación por tarjeta, perfiles de roles sin permisos peligrosos, foros de cliente con permisos por miembro, respuesta a incidencias de soporte por ambiente, actas de baja, reconciliación tras reinicios y conversión web en dos fases."
-    },
-    {
-      "name": "Preguntas de Producto (Oráculo)",
-      "general": "Responde preguntas sobre los productos de la empresa usando su documentación y citando de dónde sale cada respuesta; también señala qué preguntas la documentación no cubre.",
-      "tecnica": "RAG ligero: sincroniza incrementalmente las specs desde una rama dedicada de GitHub (App de solo lectura), busca con BM25 en Python puro, filtra por permisos de canal, responde con IA solo con el contexto recuperado y reporta huecos."
+      "general": "Recibe a cada persona en una sala privada y en su idioma, gestiona altas y bajas, da a cada cliente su foro y avisa de los mensajes que llegan de la web.",
+      "tecnica": "Onboarding es/en/pt con estado en SQLite, aprobación por tarjeta, permisos por miembro, soporte por ambiente, reconciliación tras reinicios y conversión de solicitudes web en productos."
     },
     {
       "name": "Asistente IA",
-      "general": "Permite a los fundadores pedir tareas en español, como registrar un pago o ver los gastos. Muestra lo que hará, permite corregirlo, pide confirmación y deja que lo ejecute el bot responsable.",
-      "tecnica": "La IA elige una acción de un catálogo validado y el código arma la orden. Vista previa con botón Corregir, motivo en cambios de vencimientos, topes por persona y día, solo fundadores; entrega la orden por mención a Operaciones y devuelve su respuesta."
+      "general": "Permite a los fundadores pedir tareas en español, como registrar un pago o ver los gastos, con vista previa y confirmación.",
+      "tecnica": "La IA elige una acción de un catálogo validado y el código arma la orden; botón para corregir, topes de uso y entrega al bot de Operaciones."
     },
     {
       "name": "GG Forge Kit",
-      "general": "Una caja de herramientas común que usan todos los bots para configurarse, avisar si algo falla, acceder a GitHub con claves temporales y hablar con servicios de IA.",
-      "tecnica": "Librería Python versionada por tags: configuración validada, logging, latido a healthchecks.io, alertas por correo, GitHubAuth con tokens de GitHub App de 1 h y cliente de IA con respaldo entre tres proveedores cargado al primer uso."
+      "general": "Caja de herramientas común de los bots para configurarse, avisar de fallos, acceder al código con claves temporales y usar servicios de IA.",
+      "tecnica": "Librería Python versionada: configuración validada, registros, latido de vida, alertas por correo, tokens temporales de GitHub y cliente de IA con respaldo entre tres proveedores."
     }
   ],
   "milestones": [
@@ -182,6 +176,14 @@
     {
       "week": "2026-12-07",
       "text": "Operaciones deja de abrir alertas por los reinicios normales de las bases de datos y, en un entorno de pruebas, solo avisa si la conexión sigue caída más de dos minutos. Se retiró de la vigilancia un producto en pausa. Se simplificó la conexión del soporte de dos productos con Discord, sin exponer ningún valor secreto. El servidor ganó un foro de producto y la empresa sumó una guía de SEO."
+    },
+    {
+      "week": "2026-12-14",
+      "text": "Se retira el asistente de preguntas sobre productos y su vigilancia, lo que simplifica la operación. La gestión del servidor tolera mejor las descargas interrumpidas y los archivos grandes, y se amplía la guía para mejorar la visibilidad en buscadores."
+    },
+    {
+      "week": "2026-12-21",
+      "text": "Los fundadores reciben aviso de cada mensaje que llega desde la web, con nuevas categorías para los servicios ofrecidos. Los bots pasan a usar un modelo de inteligencia artificial más reciente y la guía de buscadores incorpora páginas por sector."
     }
   ]
 }
