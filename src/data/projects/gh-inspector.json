@@ -20,7 +20,7 @@
   },
   "result": {
     "general": "En su primera ejecución real revisó 12 proyectos y abrió 11 propuestas de corrección de seguridad, de las cuales el dueño aceptó 5. Hoy la revisión semanal ocurre sola, sin gastar créditos de API y sin quitarle al dueño la cuota que necesita para su trabajo. Desde entonces se añadieron escáneres, avisos privados, mejor puntualidad y un botón para forzar una revisión frenada por el límite.",
-    "tecnica": "Más de 450 casos de prueba Vitest en 33 archivos, con CI en cada push y PR. Corrida del 26-09-2026: 12 repos auditados y 11 PRs en borrador con la etiqueta de seguridad (5 fusionados, 1 abierto, el resto cerrados tras revisión). Ideas y mejoras están integradas y probadas en corridas manuales, pero aún no han producido issues ni PRs. Los escáneres, los avisos privados, la pausa y la ejecución forzada son posteriores a esa corrida."
+    "tecnica": "Más de 500 casos de prueba Vitest en 34 archivos, con CI en cada push y PR. Corrida del 26-09-2026: 12 repos auditados y 11 PRs en borrador con la etiqueta de seguridad (5 fusionados, 1 abierto, el resto cerrados tras revisión). Las mejoras ya abren PRs en borrador en varios repos, con más de 25 propuestas y varias fusionadas. Los escáneres, los avisos privados, la pausa y la ejecución forzada son posteriores a esa corrida."
   },
   "role": "Diseño, especificación y desarrollo end-to-end (arquitectura, modelo de seguridad del agente, CI/CD y operación). El desarrollo se hizo con un flujo asistido por IA guiado por especificaciones y planes de implementación escritos que están versionados en el repo.",
   "highlights": [
@@ -42,7 +42,7 @@
     },
     {
       "general": "Las mejoras de código solo se proponen si se demuestra que no rompen nada, y toda decisión final la toma una persona.",
-      "tecnica": "Verificación en Docker con `--cap-drop ALL`, `no-new-privileges` y límites de recursos, con línea base y tabla de antes y después en cada PR. Detecta proyectos Node, Python y Rust o usa una receta propia. La memoria de propuestas se sincroniza con el estado real de issues y PRs para no repetir lo rechazado. Más de 450 casos de prueba, incluidos los del workflow."
+      "tecnica": "Verificación en Docker con `--cap-drop ALL`, `no-new-privileges` y límites de recursos, con línea base y tabla de antes y después en cada PR. Detecta proyectos Node, Python y Rust o usa una receta propia. La memoria de propuestas se sincroniza con el estado real de issues y PRs para no repetir lo rechazado. Más de 500 casos de prueba, incluidos los del workflow."
     }
   ],
   "skills": [

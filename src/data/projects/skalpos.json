@@ -107,7 +107,7 @@
     {
       "name": "Extensión de navegador",
       "general": "Complemento que permite al personal agregar videos a la cola de canciones con un botón, sin copiar enlaces.",
-      "tecnica": "Extensión que inyecta un botón en cada miniatura y se instala por descarga directa, también en Edge."
+      "tecnica": "Extensión que inyecta un botón en cada miniatura y está publicada en las tiendas de Edge y de Firefox."
     },
     {
       "name": "Pruebas E2E",
