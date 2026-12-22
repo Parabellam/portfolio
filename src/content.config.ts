@@ -29,7 +29,7 @@ const projects = defineCollection({
     // 'menor': proyecto de ocio; va en "Otros proyectos" y no en el scroll principal.
     tier: z.enum(['principal', 'menor']).default('principal'),
     category: z.enum(CATEGORIES),
-    status: z.enum(['En producción', 'En desarrollo', 'Prototipo']),
+    status: z.enum(['En producción', 'En desarrollo', 'Prototipo', 'Retirado']),
     source: z.enum(['Personal', 'GG Forge']),
     pitch: dual,
     problem: dual,
