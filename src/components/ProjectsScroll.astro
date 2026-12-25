@@ -153,10 +153,14 @@ const slides = projects.map((p, i) => {
       }
     });
 
+    // Se llama en cada cuadro del scroll: el contador y el riel solo se tocan al cambiar de proyecto.
+    let shown = -1;
     const update = () => {
       const t = tl.time();
       let active = 0;
       starts.forEach((s, i) => { if (t >= s) active = i; });
+      if (active === shown) return;
+      shown = active;
       count.textContent = String(active + 1);
       rail.forEach((r, i) => r.classList.toggle('on', i === active));
     };
