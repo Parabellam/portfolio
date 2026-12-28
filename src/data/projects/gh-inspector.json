@@ -115,6 +115,10 @@
     {
       "week": "2026-12-07",
       "text": "El bot ganó un segundo uso: un radar que dos veces por semana investiga herramientas parecidas a las de un proyecto de la empresa y publica el informe en el foro del equipo, sin depender de que un ordenador esté encendido. Incluye horas de respaldo y un modo de prueba que comprueba que la IA arranca antes de publicar nada."
+    },
+    {
+      "week": "2026-12-21",
+      "text": "Se actualizó la inteligencia artificial del bot: las ideas, las mejoras de código, la auditoría de seguridad y el radar de herramientas usan ahora el mismo modelo, junto con una versión más reciente del programa que lo ejecuta."
     }
   ]
 }

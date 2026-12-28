@@ -86,6 +86,10 @@
     {
       "week": "2026-08-31",
       "text": "Control desde Discord: el rastreador queda en reposo hasta que el usuario lo activa con un botón durante un tiempo limitado, con un mensaje fijo que muestra su estado y la cuenta atrás."
+    },
+    {
+      "week": "2026-12-21",
+      "text": "Actualización de los precios máximos de los objetos vigilados, para que los avisos sigan respondiendo a lo que el usuario está dispuesto a pagar."
     }
   ]
 }

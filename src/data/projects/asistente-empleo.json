@@ -7,42 +7,42 @@
   "category": "Automatización e IA",
   "status": "En desarrollo",
   "pitch": {
-    "general": "Un asistente que reúne ofertas de empleo de portales, correo, Telegram y WhatsApp, descarta las que no encajan contigo y prepara las postulaciones, pero la última palabra es siempre tuya: tú revisas y apruebas antes de enviar.",
-    "tecnica": "Plataforma multi-app en TypeScript (NestJS + Playwright, Expo/React Native, Tauri y un backend serverless en Cloudflare Workers con cobro en dólares y en pesos) que reúne ofertas de ocho portales y de mensajería, las filtra y prepara postulaciones con IA multiproveedor, con revisión humana antes de cada envío."
+    "general": "Un asistente que reúne ofertas de empleo de portales y mensajería, descarta las que no encajan contigo y prepara las postulaciones para que tú las revises y apruebes antes de enviarlas.",
+    "tecnica": "Plataforma multiaplicación en TypeScript (backend local, app web y Android, escritorio y nube serverless) que reúne ofertas de ocho portales y de mensajería, las filtra y prepara postulaciones con IA multiproveedor para revisión humana."
   },
   "problem": {
-    "general": "Las ofertas están dispersas: portales de empleo, alertas por correo, canales de Telegram y grupos de WhatsApp. Revisarlas consume horas, hay que responder una y otra vez las mismas preguntas y es fácil postularse a vacantes que no encajan con tu perfil o abrir enlaces dudosos.",
-    "tecnica": "Cada portal (LinkedIn, Computrabajo, Magneto, Get on Board, ticjob, Indeed, Upwork, Torre) tiene su propio flujo y API no documentada, y los formularios de empresas cambian sin aviso. Las ofertas de mensajería llegan como texto libre. Hay que manejar sesiones reales con seguridad, no inventar respuestas, no poner en riesgo la cuenta del usuario y no exponerlo a enlaces maliciosos."
+    "general": "Las ofertas están dispersas entre portales de empleo, alertas por correo y grupos o canales de mensajería. Revisarlas consume horas, hay que responder una y otra vez las mismas preguntas y es fácil postularse a vacantes que no encajan con el perfil o abrir enlaces dudosos.",
+    "tecnica": "Cada portal tiene su propio flujo, a veces sin API documentada, y los formularios de las empresas cambian sin aviso. Las ofertas de mensajería llegan como texto libre. Hay que manejar sesiones reales con seguridad, no inventar respuestas, cuidar la cuenta del usuario, no exponerlo a enlaces maliciosos y seguir funcionando cuando un proveedor de IA falla o se queda sin cupo."
   },
   "solution": {
-    "general": "El asistente busca en ocho portales y también lee alertas de correo, canales públicos de Telegram y, desde el celular, los grupos de WhatsApp que tú elijas. Descarta ofertas por idioma, modalidad, tecnologías, estudios exigidos o salario, y prepara cada postulación con respuestas que aprende de ti; si no sabe algo, pregunta. En sitios de empresas deja el formulario en «Listo para enviar» para que tú lo envíes. Revisa los enlaces antes de abrirlos. Planes Basic y Pro, con pago en dólares o en pesos colombianos.",
-    "tecnica": "Backend NestJS local (SQLite/TypeORM) con adaptadores por portal (Playwright, HTTP + HTML, APIs JSON). Mensajería: correo reenviado, Telegram y notificaciones de Android subidas cifradas; la IA extrae las ofertas. Autocompletado en tres capas con fallback entre 9 proveedores de IA con llave del usuario. Enlaces revisados con Web Risk y una lista pública de phishing local. Tauri v2 para escritorio; nube en Workers (Hono, Durable Objects) con Auth0, Paddle y Wompi, sincronización y relay cifrado. Conector MCP opcional para Claude Code."
+    "general": "El asistente busca en ocho portales y lee alertas de correo, canales de Telegram y los grupos de WhatsApp que elijas. Descarta lo que no encaja por idioma, modalidad, tecnologías, estudios o salario, y prepara cada postulación con respuestas aprendidas de ti; si no sabe algo, pregunta. Tú revisas y apruebas el envío. Cada persona conecta su propio servicio de inteligencia artificial. Está disponible en español, inglés y portugués de Brasil.",
+    "tecnica": "Backend NestJS local (SQLite/TypeORM) con adaptadores por portal (Playwright, HTTP y APIs JSON). La IA extrae ofertas de correo y mensajería. Autocompletado en tres capas con respaldo entre diez proveedores, siempre con credenciales del usuario, incluida la conexión por cuenta (OAuth). Enlaces revisados contra servicios y listas de phishing. Tauri v2 para escritorio, Expo para web y Android, y Workers (Hono, Durable Objects) para cuentas, planes y sincronización."
   },
   "result": {
-    "general": "El usuario pasa de buscar y llenar formularios a mano a revisar y aprobar postulaciones ya preparadas, desde el PC o el celular. El historial guarda lo que se respondió en cada postulación. Hay dos planes: Basic para el escritorio y Pro con control desde el celular y evaluación de ofertas con tope mensual. Se puede pagar en dólares o, desde Colombia, en pesos con tarjeta o Nequi. Hoy los cobros de la pasarela internacional funcionan en modo de pruebas.",
-    "tecnica": "Monorepo con aplicaciones separadas (backend local, app Expo web/Android, envoltorio Tauri para Windows y Linux, Worker en la nube, conector MCP) y workflows de GitHub Actions por pieza: lint, typecheck, pruebas unitarias y e2e, pruebas del Worker en el runtime real de Workers, APK firmado y paquete .deb. Actualizador del escritorio con instaladores firmados (versión 0.3.57 al cierre de esta revisión) y más de 600 commits en pocas semanas, con miles de casos de prueba."
+    "general": "La persona pasa de buscar y llenar formularios a mano a revisar y aprobar postulaciones ya preparadas, desde el computador o el celular, y consulta después qué respondió en cada una. Ofrece 14 días del plan Pro gratis y luego planes Basic y Pro, con pago en dólares o en pesos colombianos. Los cobros todavía funcionan en modo de pruebas.",
+    "tecnica": "Monorepo con backend local, app Expo, envoltorio Tauri para Windows y Linux, Worker en la nube, conector MCP y sitio público en tres idiomas. Flujos de integración continua por pieza, pruebas unitarias, de extremo a extremo y del Worker en su entorno real, APK firmado y actualizaciones de escritorio con firma verificada (versión 0.3.70). Ambas pasarelas de pago siguen en entorno de pruebas."
   },
-  "role": "Diseño y desarrollo end-to-end: producto, modelo de planes y cobro en dos pasarelas, arquitectura, backend local y en la nube, app móvil/web con módulo nativo de Android, empaquetado de escritorio, conector para Claude, CI/CD, publicación de versiones y documentación.",
+  "role": "Diseño y desarrollo de extremo a extremo: producto, planes y cobro en dos pasarelas, arquitectura, backend local y en la nube, app web y móvil con módulo nativo de Android, empaquetado de escritorio, sitio público, conector para Claude, integración continua, publicación de versiones y documentación.",
   "highlights": [
     {
-      "general": "Construyó solo un producto completo que funciona en escritorio (Windows y Linux), web y Android, con un servicio en la nube para cuentas y suscripciones de pago.",
-      "tecnica": "Aplicaciones coordinadas en un monorepo: NestJS local como sidecar en Tauri v2 (Rust) con actualizador integrado, Expo Router/React Native Paper para web y Android, y un Worker en Cloudflare con Durable Objects (SQLite) para cuentas, facturación y sincronización."
+      "general": "Construyó un producto completo que funciona en computador (Windows y Linux), web y Android, en tres idiomas y con un servicio en la nube para cuentas y suscripciones.",
+      "tecnica": "Monorepo con NestJS local como proceso acompañante en Tauri v2 (Rust) y actualizador integrado, Expo Router y React Native Paper para web y Android, mensajes del servidor traducidos según el idioma de la app y un Worker con Durable Objects (SQLite) para cuentas, facturación y sincronización."
     },
     {
-      "general": "Añadió una segunda forma de pago en pesos colombianos (tarjeta o Nequi) junto a la internacional, con cobro automático de cada periodo, reintentos si falla y cancelación en cualquier momento.",
-      "tecnica": "Wompi junto a Paddle en el Worker: la tarjeta se tokeniza en el navegador y nunca pasa por el servidor. Cobros con cron y a lo sumo uno pendiente por suscripción (índice único), eventos con checksum verificado contra la transacción real, y una sola suscripción viva entre ambas pasarelas."
+      "general": "Usa la inteligencia artificial de forma responsable: no inventa habilidades, pregunta cuando no sabe y deja que la persona revise antes de enviar. También revisa los enlaces antes de abrirlos.",
+      "tecnica": "Autocompletado en tres capas con clasificación tipada y mitigación de inyección de instrucciones. Guardas deterministas en el agente para sitios de empresas, que deja el formulario listo para enviar, y revisión de enlaces con servicio de reputación, lista local de phishing y comprobaciones propias."
     },
     {
-      "general": "Usa la IA de forma responsable: nunca inventa habilidades, la IA solo redacta y quien envía es la persona. Los enlaces se revisan antes de abrirlos, también con una lista pública de sitios fraudulentos.",
-      "tecnica": "Autocompletado en tres capas con clasificación tipada y mitigación de prompt injection. Postulación por correo sin envío automático (SMTP, credencial en el llavero), agente con guardas deterministas en «Listo para enviar», y revisión de enlaces con Web Risk vía Worker, lista de phishing local y comprobaciones propias."
+      "general": "Cada persona elige y conecta sus propios servicios de inteligencia artificial, algunos con un solo botón, y si uno falla el asistente sigue con otro.",
+      "tecnica": "Cadena de respaldo ordenable entre diez proveedores, con modelos gratuitos de reserva, conexión por OAuth sin copiar claves, credenciales en el llavero del sistema y pausa del proveedor cuando agota su cupo."
     },
     {
-      "general": "Permite, si el usuario lo activa, que el asistente Claude maneje la app por él: revisar alertas, ordenar su perfil o lanzar búsquedas. Nunca ve claves ni pagos, y el interruptor se apaga cuando se quiera.",
-      "tecnica": "Servidor MCP que habla con el backend local con una llave dedicada, creada al activar el interruptor y borrada al apagarlo. Solo abre las rutas marcadas con un decorador, con una lista exacta verificada por pruebas; excluye credenciales, pagos y sincronización."
+      "general": "Integró cobros en dólares y en pesos colombianos (tarjeta o Nequi), con cobro periódico, reintentos, cancelación y 14 días de prueba gratis.",
+      "tecnica": "Dos pasarelas en el Worker: la tarjeta se tokeniza en el navegador, los cobros programados admiten a lo sumo uno pendiente por suscripción, los eventos se verifican contra la transacción real y solo puede haber una suscripción activa. Por ahora en entorno de pruebas."
     },
     {
-      "general": "El celular funciona como control remoto del PC: inicia búsquedas, muestra el progreso, activa WhatsApp con un toque y permite aprobar postulaciones.",
-      "tecnica": "Sincronización last-write-wins por registro con lápidas, canal WebSocket autenticado y cola de comandos cifrada (AES-256-GCM en reposo) con ejecución exactamente una vez. Emparejamiento por QR y relay de pantalla remota (CDP) cifrados de punta a punta."
+      "general": "El celular funciona como control remoto del computador: inicia búsquedas, muestra el avance y permite aprobar postulaciones.",
+      "tecnica": "Sincronización por registro donde gana el último cambio, con marcas de borrado, canal WebSocket autenticado, cola de órdenes cifrada, emparejamiento por código QR y pantalla remota cifrada de punta a punta."
     }
   ],
   "skills": [
@@ -50,13 +50,13 @@
     "Desarrollo full stack",
     "Automatización de procesos",
     "Integración de APIs de terceros",
-    "Inteligencia artificial aplicada (LLMs)",
-    "Automatización de navegador",
+    "Inteligencia artificial aplicada",
     "Desarrollo de apps móviles y de escritorio",
-    "Arquitectura de sistemas distribuidos",
+    "Arquitectura de sistemas",
     "Seguridad y manejo de credenciales",
     "Pagos y modelos de suscripción",
-    "Computación serverless y control de costos",
+    "Internacionalización",
+    "Computación en la nube serverless",
     "Pruebas automatizadas y CI/CD"
   ],
   "stack": [
@@ -66,11 +66,9 @@
     "TypeORM",
     "SQLite",
     "Playwright",
-    "Cheerio",
     "React Native",
     "Expo",
     "React Native Paper",
-    "Android (módulo nativo)",
     "Zustand",
     "i18next",
     "Tauri v2",
@@ -79,11 +77,12 @@
     "Cloudflare Workers",
     "Durable Objects",
     "Hono",
+    "Astro",
     "Auth0 (OAuth 2.0 + PKCE)",
     "Paddle",
     "Wompi",
     "Model Context Protocol (MCP)",
-    "Vercel AI SDK / AI Gateway",
+    "Vercel AI SDK",
     "Vitest"
   ],
   "milestones": [
@@ -130,6 +129,10 @@
     {
       "week": "2026-12-14",
       "text": "Torre se suma como octavo portal de búsqueda, con postulación asistida en el sitio externo. Se afinaron los descartes (ofertas cerradas o que piden tecnologías que el usuario no tiene) y se reconocen más formularios de empresas. Se corrigieron lecturas erróneas en alertas por correo. Escritorio pasó de la 0.3.50 a la 0.3.57."
+    },
+    {
+      "week": "2026-12-21",
+      "text": "El producto estrenó marca propia, se tradujo al portugués de Brasil y sumó 14 días de Pro gratis. Ahora cada persona conecta más fácil sus propios servicios de inteligencia artificial, y se corrigieron fallos al preparar y enviar postulaciones y al actualizar la app."
     }
   ]
 }
